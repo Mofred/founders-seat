@@ -23,6 +23,7 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true); // saved games
+        s.setMediaPlaybackRequiresUserGesture(false); // music may start with the game
         web.setWebChromeClient(new WebChromeClient() {
             // The player picks a photo for the founder or the product. It stays on the phone.
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
