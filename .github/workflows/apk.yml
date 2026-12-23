@@ -10,7 +10,10 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - uses: actions/cache@v4
+        with: { path: test.keystore, key: test-keystore-v1 }
+      - run: test -f test.keystore || keytool -genkeypair -keystore test.keystore -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Founders Seat test"
       - run: gradle assembleDebug --no-daemon
       - run: cp app/build/outputs/apk/debug/app-debug.apk Founders-Seat.apk
-      - run: gh release create "test-${{ github.run_number }}" Founders-Seat.apk --prerelease --title "Test build ${{ github.run_number }}" --notes "Test build of the single-player game."
+      - run: gh release create "test-${{ github.run_number }}" Founders-Seat.apk --prerelease --title "Test build ${{ github.run_number }}" --notes "Test build of the single-player game, version 0.4.0."
         env: { GH_TOKEN: '${{ github.token }}' }
