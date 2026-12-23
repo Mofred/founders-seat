@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'tz.co.qbit.foundersseat'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'tz.co.qbit.foundersseat'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '0.3.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

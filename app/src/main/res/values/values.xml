@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Founder\'s Seat</string>
+    <color name="blue">#0C3A96</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#071F5C</item>
+        <item name="android:navigationBarColor">#0A3182</item>
+        <item name="android:windowBackground">@color/blue</item>
+    </style>
+</resources>
