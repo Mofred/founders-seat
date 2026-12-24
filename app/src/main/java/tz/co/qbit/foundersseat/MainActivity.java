@@ -53,6 +53,8 @@ public class MainActivity extends Activity {
     @Override protected void onPause() { web.onPause(); super.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
-    // Back leaves the app open in the background, so the current game is not lost.
-    @Override public void onBackPressed() { moveTaskToBack(true); }
+    // Back closes the open page of the game. In the town it leaves the app open in the background, so nothing is lost.
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("window.back6?back6():0", r -> { if (!"1".equals(r)) moveTaskToBack(true); });
+    }
 }
